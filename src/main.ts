@@ -1,11 +1,15 @@
 import { NestFactory } from '@nestjs/core';
-import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { AppModule } from './app.module';
+import { Logger } from '@nestjs/common';
 
 async function bootstrap() {
+  const logger = new Logger('MailService');
+  
   const app = await NestFactory.create(AppModule);
   
-  // RabbitMQ Microservice
+  // TEMPORARILY DISABLE RABBITMQ FOR TESTING
+  logger.log('📧 Mail Service starting (RabbitMQ disabled for testing)');
+  /*
   app.connectMicroservice<MicroserviceOptions>({
     transport: Transport.RMQ,
     options: {
@@ -18,7 +22,13 @@ async function bootstrap() {
   });
 
   await app.startAllMicroservices();
+  */
+  
   await app.listen(3001);
-  console.log('Mail Service is listening on port 3001');
+  
+  logger.log('🚀 Mail Service is running!');
+  logger.log('🌐 HTTP server listening on port 3001');
+  logger.log('📨 Email service ready (RabbitMQ disabled for now)');
 }
+
 bootstrap();
